@@ -1,0 +1,1 @@
+Give the Summary of the artical in the 3 Sentences.\n[Week 2-Prompt Engineering/Artical.txt]

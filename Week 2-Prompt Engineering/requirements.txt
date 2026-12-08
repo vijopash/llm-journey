@@ -1,0 +1,5 @@
+json
+re
+google
+google.genai
+dotenv

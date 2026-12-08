@@ -1,0 +1,8 @@
+{
+  "Title": "Smart Cities Embrace AI to Transform Urban Transportation",
+  "Problem": "Increasing traffic congestion, inefficient traditional traffic management systems, unnecessary waiting times, and delays in emergency services.",
+  "Solution": "Implement AI-powered smart traffic management systems to monitor road conditions, analyse traffic patterns, automatically adjust traffic signals, and prioritise emergency vehicles.",
+  "Name": "Not Mentioned",
+  "Date": "December 8, 2026",
+  "Very_Short_Summary": "Indian cities, including Surat, are exploring Artificial Intelligence to reduce traffic congestion, improve road safety, and make urban transportation smarter. Successful implementation requires proper planning, data protection, and public participation."
+}

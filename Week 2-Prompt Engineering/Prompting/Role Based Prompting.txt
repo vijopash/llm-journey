@@ -1,0 +1,1 @@
+Act as a Journalist and give the simple but good knowledge about which artical is this , on what this focuses , why this matter is serius and what impact can done.\n[Week 2-Prompt Engineering/Artical.txt]

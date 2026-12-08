@@ -10,7 +10,7 @@ This week I learned the core ideas behind LLMs (tokens, embeddings, next-token p
 
 | File | Purpose |
 |---|---|
-| `week1_first_api_call.py` | Sends a prompt to the Gemini API and prints the response and token counts |
+| `api_call.py` | Sends a prompt to the Gemini API and prints the response and token counts |
 | `NOTES.md` | My notes in my own words: tokens, embeddings, next-token prediction |
 | `requirements.txt` | Python packages needed to run the project |
 | `.gitignore` | Keeps secrets and local files (`.env`, `.venv`, `.vscode`) out of Git |
@@ -58,7 +58,7 @@ Never commit this file. It is already listed in `.gitignore`.
 **5. Run the script**
 
 ```bash
-python week1_first_api_call.py
+python api_call.py
 ```
 
 You should see a short answer from the model, followed by the number of input and output tokens used.
@@ -80,7 +80,3 @@ You should see a short answer from the model, followed by the number of input an
 - **Base vs instruction-tuned vs chat:** a base model continues text, an instruction-tuned model follows instructions, and a chat model is tuned for multi-turn conversation and safety.
 
 See `NOTES.md` for the full explanation in my own words.
-
-## Author
-
-Vineet ([@vijopash](https://github.com/vijopash))

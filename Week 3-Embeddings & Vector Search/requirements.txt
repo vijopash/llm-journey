@@ -1,0 +1,6 @@
+# Week 3: Embeddings & Vector Search
+# Vector database (the Ollama embedding function ships inside chromadb)
+chromadb
+
+# Not installed by pip: Ollama must be installed and running, with the model pulled:
+#   ollama pull nomic-embed-text

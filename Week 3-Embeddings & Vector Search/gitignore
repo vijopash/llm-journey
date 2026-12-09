@@ -1,0 +1,15 @@
+# Secrets
+.env
+# Virtual environments
+.venv/
+venv/
+# Editor settings
+.vscode/
+# Python caches
+__pycache__/
+*.pyc
+# Chroma's local database (generated when the script runs)
+chroma_db/
+# OS files
+.DS_Store
+Thumbs.db

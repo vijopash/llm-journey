@@ -6,8 +6,9 @@ My learning journey into Large Language Models, following the 12-week Generative
 |------|-------|-------------|--------|
 | 1 | How LLMs Work + Getting Set Up | First API call script + `NOTES.md` | Done |
 | 2 | Prompt Engineering | 5 prompt variants, extraction script, write-up | Done |
+| 3 | Embeddings & Vector Search | Embedding + Chroma search script | In progress |
 
-**Tech:** Python 3.10+, Google Gemini API (`google-genai`), `python-dotenv`, VS Code, Git
+**Tech:** Python 3.10+, Google Gemini API (`google-genai`), `python-dotenv`, VS Code, Git, Chroma, Ollama
 
 ## Week 1: How LLMs Work + Getting Set Up
 
@@ -23,6 +24,16 @@ My learning journey into Large Language Models, following the 12-week Generative
   - `extract_invoice.py`: turns unstructured text into structured JSON using JSON mode, `temperature=0`, key validation and retries.
 - **Observation:** few-shot and chain-of-thought gave the most reliable, controlled answers; JSON output is best when code needs to use the result. Full write-up in `Week 2-Prompt Engineering/NOTES.md`.
 
+## Week 3: Embeddings & Vector Search
+
+- **Learned:**
+  - Embeddings are a numeric representation of meaning, so similar texts get similar vectors even without shared words.
+  - Similarity is measured with cosine similarity. Chroma returns distance, so `similarity = 1 - distance` (smaller distance = better match).
+  - A vector database stores vectors with their text and metadata and finds the nearest ones fast, which is why it is needed for search over large document sets.
+  - Options: Chroma (local, free, used here), Pinecone (hosted), Weaviate (open-source), pgvector (inside Postgres).
+- **Built:** `chroma_test.py`, which embeds documents with Ollama (`nomic-embed-text`, local and free), stores them in a persistent Chroma collection with cosine distance, searches by meaning and labels each match by its distance.
+- **Observation:** documents and queries must use the same embedding model, and the collection must be set to cosine distance explicitly. The search always returns the closest documents, so both the score and the text need checking. Full write-up in `Week 3-Embeddings & Vector Search/README.md`.
+
 ## Structure
 
 ```
@@ -33,13 +44,18 @@ llm-journey/
 ├── Week 1-API Connect and Calling
 |   ├── NOTES.md
 |   ├── api_call.py
-└── Week 2-Prompt Engineering/
-    ├── Artical.txt
-    ├── Prompting/
-    ├── Outputs/
-    ├── extract_invoice.py
-    ├── extraction_output.json
-    └── NOTES.md
+├── Week 2-Prompt Engineering/
+│   ├── Artical.txt
+│   ├── Prompting/
+│   ├── Outputs/
+│   ├── extract_invoice.py
+│   ├── extraction_output.json
+│   └── NOTES.md
+└── Week 3-Embeddings & Vector Search/
+    ├── chroma_test.py
+    ├── requirements.txt
+    ├── .gitignore
+    └── README.md
 ```
 
 ## How to run
@@ -61,4 +77,12 @@ GEMINI_API_KEY=your-key-here
 ```bash
 python api_call.py
 cd "Week 2-Prompt Engineering" && python extract_invoice.py
+```
+
+Week 3 runs locally and needs no API key. Install [Ollama](https://ollama.com), then run these from the repo root:
+
+```bash
+ollama pull nomic-embed-text
+pip install -r "Week 3-Embeddings & Vector Search/requirements.txt"
+cd "Week 3-Embeddings & Vector Search" && python chroma_test.py
 ```

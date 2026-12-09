@@ -1,0 +1,7 @@
+@"
+.venv/
+.vscode/
+__pycache__/
+.env
+"@ | Out-File -Encoding utf8 .gitignore
+.chroma_db/

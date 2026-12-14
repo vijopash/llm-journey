@@ -1,0 +1,148 @@
+RAG(Retrieval Augmented Genaratin)
+
+LLM Chalanges :
+	no source 
+	out of date
+
+we gives data to retrive and answer the question.
+
+update the data with new informations.
+
+using RAG Answer will be :
+	More Accurate
+	Up to Date
+	More Context Aware
+Helps :
+	Reduce Hallucination
+	Keep Knowledge Up to Date
+	Cost Effective
+	Maintain Data Privacy
+
+RAG Pipeline :
+	Ingestion Pipeline:
+		Give Data
+		Split into Chunks
+		Do Embeddings(Embedding Models or Embedding APIs) can be called Vector Database
+		Store In Vector Database(we Can Semantic Search)
+				
+	Retrival Pipeline:
+		user Query
+		Do Embeddings(Embedding Models or Embedding APIs) can be called Vector Database
+		Retrival (Search in database useing semantic search)
+		Gives Context (result of semantic search)
+		Augmentation(Gets Results and Give the LLM and LLMs give the Answer)
+
+Chunking Stategies :
+	Fixed Size Chunking :- Fixed size chunks wiith otional overlap. can break context
+	Hierarchical Chunking :- Parant and chile chunks. create chunks for each and every sentences. for production level
+	Semantic Chunking :- chunks based on semantic similarity. based on meaning. higher quality chunks
+
+RAG Architecture :
+	Naive/Standard RAG :- query>embeddings>retrival>context>prompt>output  for FAQ / CHATBOT
+	Hybrid RAG :- query>hybrid rag>graph-based retrival &vector based retrival.  vector+keyword.  enterprice search / e-comm
+	RAG with Memory :- memory layer & standard rag. support assistent / chatbots
+	Graph RAG :- preserve the reletionships.  entites > nodes & relation>edge.  legal / r&d department / Knowledge-heavy system.
+	Agentic RAG :- multi query & multi tool > agents multiple retrival > response.
+	Multimodel RAG :- Works with Text and Other Formate like,video,audio,image,other. medical / visual Q&A /seviliance.
+	Selfe RAG :- reflective. query>retrive>documet retrival / direct generation>contextual generation>final response.  regulation releted.
+
+Chunking :
+	means splitting the data into small parts so that it can be embedd and the LLMs can process it easily.because LLMs have context window so that LLMs
+	can easily inderstand and use less context window , chunking is used.
+
+Agentic Application need meaningfull chunks of information in order to proceed.
+
+If the Agent get less meaning full chunks of information , agent can give improper answer and also waste tokes
+by generating the hallucination content.
+
+================================================================================================================================================================================================
+
+====================chunkers.py :
+
+import ollama , re , math 
+
+1.) fixed size with overlap
+#deside the size of chunkes 
+#diside from where we need to split the sentence or word to make it chunk for LLMs to understand.
+
+2.)recursively split the paragraph 
+#do split the text into parts , where length of text <= size
+#and seperate using=""(blanck) , after that store in the list , where the parts which are split of text will be append in the list.
+#then recursive chunks where deisde(text,sixe=,overlap=) , use the priviues piece and split it using the (space,next line,.,blanck,noblanck)
+#then divide chunks and current(not chunks means blacks or not needed things) , chunks will be append in the chunks list and current will be strip.
+#in the upper step , overlap the current 
+
+3.)Sentence Based Chunking
+#do the chunkig sentense based 
+#use (text,per_chunk=,overlap=) , split the sentence using among this (r"(?<=[.!?])\s+) in the text.
+#steps will be per_chunk-overlap
+#then add that in the chunks from the sentences from the strips.
+
+4.)Structure Aware (Markdown Headings and Contents)
+#for heading chunks using (text,max_size=)
+#then split the sections among this (r"(>m)^(?=#{1,3) )") from text
+#append the chunks in the chunks list
+#if the section is too long then split further and the add the that into the chunks
+
+5.)Semantic Search Split Exactly Where the Topic Changes
+#embedd the text using (ollama.embed(model="nomic-embed-text",input=texts["embeddings"])
+#then find Cosine Similarity using math fuction / sum , 
+#upper math is ( dot=sum(x*y for x,y in zp(a,b)) / (math.sqrt(sum(x*x for x in a)) * math.sqrt(sum(y*y for in b))) )
+#then get the semantic chunks using (text,threshold=,max_size=) , split sentances among them (r"(?<=[.!?])\s+") from text using strip
+#then store them in the vectore
+#check the Cosine Similarity from the vectore using ( _cos(vecs[i-1], vecs[i])>=threshold ) that should be less than equal to treshhold
+#then check for the big values using ( len(" ".join(current))+len(sentences[i])>max_size )
+#then if Cosine Similarity and not big values :
+#append into the current from sentences -->current,append(sentences[i])
+#else:
+#join the current and add into the chunks -->chunks.append(" ".join(surrent)) , current=[sentences[i]] , in the for -->chunks.append(" ".join(current)) , return chunks
+
+6.)add the strategies that how should chunk(means how it should be called)
+#fixed
+#recursive
+#sentence
+#heading markdown
+#semantic
+
+=================================ingest.py
+
+#import libraries like argparse , chromadb , ollama , and from pathlib import Path , from pypdf import PdfReader , from chunkers import STRATEGIES
+#add embeddong model -->EMBED_MODEL="nomic-embed-text"
+#using parser add_argument
+#then load the pdf or any file that needed to be read , first make suffix lower and then make reader extract_text and get read.text using encoding="utf-8"
+#reading the file run the chunker , of the fn=STRATEGIES[args.strategy] -->if args.strategy in "fixed","recursive":	return fn(text,size=args.size,overlap=agrs.overlap)
+	if args.strategy == "heading":
+		return fn(text,max_size=args.size)
+	return fn(text)
+
+1.)Load + Chunk per page :
+#here we add the tags of documents,metadatas and ids (and inside this we store the which should be stored as per the title.)
+#we extract the page number from the loaded pages.
+#first we get the length of page , then we apply the strategy and then the size of document. after getting that we chunk that.
+#we get the average of the length of document.
+
+2.)Embed in batches will be best for stored text
+#make the embedding in the abtchines like 32,64,128,256,512,1024,etc....
+#divide the document using( minimum / length of document )
+
+3.)store that as the Cosine Distance
+#save the embeddings into the chromadb and then use try and expect bloack. in try: reset collections for new starting and good embeddings. and except: use for create a new collection where adding ( ids , documents , embeddings , metadatas ).
+
+==================================ask.py
+
+#for asking the questions and retriving the answer.
+#import chromadb , ollama
+#give the dtails like , EMBED_MODEL="nomic-embbed-text" , LLM_MODEL="llama3.2" , TOP_K=3 , MAX_DISTANCE=0.65	
+#get the connection and collection with chromadb and documents. col=chromadb.PersistentClient(Path="chroma_db).get_collection("docs")
+#Give PROMPT that you have to give answer from this only , not to add anything from your side. The CONTEXT:{CONTEXT} and QUESTION:{question} the context and question will be as per user given.
+#when retriving the answer -->q_emb=ollma.embed(model,input+question) do the ["embeddings"][0]
+#then for the rsponcse use -->res=col.query(query_embeddings=[q_emb],n_results=TOP_K)
+#then the return -->return list(zip(res["documents"][0],res"metadatas"][0],res["distances"][0]))
+#the for asking questions check the retrival part , then first if chunk is far away from LLM then couldn't find in document.
+#than add the context to find in the page of document and print that. 
+-->context="\n\n----\n\n".join(
+	f"[page {m['page']}]\n{doc}" for doc, m, _ in hits 
+)
+#then for response use ollama.chat(model,message[{role:user,content:PROMPT.formate(context=context,question=question)}],options={tempreture:0}) 	return resp["message"]["content"], hits
+#then first input the question , then strip , then fetch the answer and print it.
+#we can also fetch and print the distance , page number , document.

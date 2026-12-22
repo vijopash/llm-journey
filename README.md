@@ -3,6 +3,7 @@
 My learning journey into Large Language Models, following the 12-week Generative AI Internship roadmap at Opash Software, Surat. Daily progress is in [LOG.md](LOG.md).
 
 | Week | Topic | Deliverable | Status |
+|------|-------|-------------|--------|
 | 1 | How LLMs Work + Getting Set Up | First API call script + `NOTES.md` | Done |
 | 2 | Prompt Engineering | 5 prompt variants, extraction script, write-up | Done |
 | 3 | Embeddings & Vector Search | Embedding + Chroma search script | Done |

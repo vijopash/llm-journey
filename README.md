@@ -62,6 +62,7 @@ My learning journey into Large Language Models, following the 12-week Generative
 llm-journey/
 ├── README.md
 ├── LOG.md
+├── .gitignore
 ├── Week 1-API Connect and Calling
 |   ├── .gitignore
 |   ├── api_call.py

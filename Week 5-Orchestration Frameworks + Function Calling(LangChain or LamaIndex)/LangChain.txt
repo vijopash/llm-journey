@@ -1,0 +1,109 @@
+LangChain works with the Four Concepts :
+	-MCP Servers : Uses the Remote MCP Servers that Admin/User Register Once and with credentials needed.
+	-Connected Apps : The credential Tool Gateway uses it When it Calls a Server.The credentials can belong to us,agent,profile or whole Workspace.
+	-Tool Kit : Set of Tools from any number of Servers,Serves at one MCP URL.The Kit Decides Which Agents to SEE & Which Agent to Call.
+	-Policy : A Rule that Blocks Matching Tool Calls or Requires Approval Before They Run.
+
+Tool Gateway Supports few Comman Setups :
+	-Agents that act for each of your users
+	-Agents that run with no one signed in
+	-Central tool governance for a platform or security team
+	-Tools for your own coding agent
+
+Before Begin :
+
+Step 1 :- Add MCP servers
+Step 2 :- Connect your Account
+Step 3 :- Create a Toolkit
+Step 4 :- Call Tools from an MCP Client
+
+Tool Gateway Covers the 3 Layer Authentication :
+	-Caller to Gateway : The Caller proves it's Identity to LangSmith.It can use a personal access token,a service key,a LangSmith Session in the UI,
+			     or a token from your identity provider.The Caller can also say whose credential to use.
+	-Credential Owner : Tool Gateway Resolves which Stored Credentials the Call uses, based on who the Caller is Acting as.
+	-Gateway to Server : The MCP Server receives what it Expects an OAuth token,an API Key in a named Header,or Nothing for a Public Server.You can Declare this When You Add the Server.
+
+MCP Server is the Source of the Tools that Tool Gateway Serves to Agents.Tool Gateway works with 2 Kind of Servers :
+	-Servers We Add : Any Remote MCP Server that we Register,along with the Kind of Credentials it needed.
+	-Built-In Server : Servers that LangSmith hosts for Comman Services.They are Available in Every Workspace,with nothing to Register.A Workspace Admin can turn-off any Built-In Server for the Workspace.
+
+We can add Our Own MCP Server.
+
+Function Calling = Tools Calling.
+
+===============================================================================================================================================================
+
+======================================function-calling_raw.py
+
+#in this we give each and every tool that we want to give.
+#this doesn't implement the RAG beacuse we give the question and also the tool to answer that question.
+
+#import json , ollama
+#use MODEL="LLAMA3.1:8b"
+#----------------functions of the code---------------------
+#create a calculator function.
+#create a orders fuction.
+#create a weather update function.
+#the tell which functions are available. -->AVAILABLE={"calculater":calculator, "lookup_order":lookup_order, "get_weather":get_weather}
+#----------------tools definations means what the model sees-----------------------------
+##tools=[{"type": "function", "function": {
+#        "name": "calculator",
+#        "description": "Perform exact arithmetic on two numbers. Use this for any math.",
+#        "parameters": {"type": "object", "properties": {
+#            "operation": {"type": "string", "enum": ["add", "subtract", "multiply", "divide"]},
+#            "a": {"type": "number"}, "b": {"type": "number"}},
+#            "required": ["operation", "a", "b"]}}},
+#    {"type": "function", "function": {
+#        "name": "lookup_order",
+#        "description": "Look up an order's status and item by its order ID.",
+#        "parameters": {"type": "object", "properties": {
+#            "order_id": {"type": "string"}}, "required": ["order_id"]}}},
+#    {"type": "function", "function": {
+#        "name": "get_weather",
+#        "description": "Get the current weather for a city.",
+#        "parameters": {"type": "object", "properties": {
+#            "city": {"type": "string"}}, "required": ["city"]}}},
+#]
+#then create a run function.
+#where we give user_input and max_steps , messages = [{"role":"user","content":user_input}]
+#add a safety cap on the loop using --> resp=ollama.chat(model=,messages=,tools) , msg=resp.message 
+####so what next is we create a function to run and in the function we give a range of the max_steps and user_input. then we check if we give any message to model or not.
+###then if yes means message , we append that in message as a history and we call the tools.we use try and except block to try and if happend that handle the exception.
+#model is done use when --> if not msg.tool_calls:	return msg.content
+#keep tool request in history useing --> messages.append(msg) , for call in msg.tool_calls:	name,args=call.function.name,dict(call.function.argments)	print(f"Calling{name}({args})")
+# then with that use try and except block --> try:	result=AVAILABLE[name](**args)	except Exception as e:	result=f"Error: {e}"	messages.appen({"role":"tool","tool_name":name,"content":json.dumps(result)})	return "Stoped"
+###so after that we will give questions by self because it is self raw question not a document based RAG implemented. so then we print the question and answer.
+#if__name__=="__main__"":	for q in ["<qustions>"]:	print(f"\n? {q}\📝 {run(q)}")
+
+============================================function_calling_lc.py
+
+###so here we use the langchain on the one question and get answer by cheking that which tool we need to use as per the question.
+#import libraies like --> langchain_care.tools-tool , langchain_core.messages-HumanMessage,ToolMessage , langchain_ollama-ChatOllama
+###use the 2 tool as we need only 2 tools now 1. is calculator and 2. is lookup_order. to create use a tool directly use --> @toll and the def function.
+#@tool	def calculator(operation:,a:,b:)->float:	return {operation to do}[operation]
+#@tool	def lookup_oder(order_id:,)->str:	return {"":""}.get(order_id,"not found")
+###then name tools and also give llm model to use.
+#tools=[]	by_name={t.namr: t for t in tools}	llm=ChatOllama(model="",temperature=).bind_tools(tools)
+###give questions to model and model will request the calls to tools.
+#messages=[HumanMessage("<question>")]		ai=llm.invoke(messages)		print(ai.tool_calls)
+###then we append that in the meaasge and we execute them. and print the final answer.
+#messages.append(ai)	for tc in ai.tool_calls:	result=by_name[tc["name"]].invoke(tv["args"])		messages.append(ToolMessage(content=str(result),tool_call_id=tc["id"]))
+#print(llm.invoke(messages).content)
+
+==============================================rag_langchain.py
+
+###so in this we use the langchain as the framwork of the RAG(Reatrival Augmented Generation).
+###so here first we import libraries + load the document + then split the words and make chuck + then we have to embed the splited words + then give a prompt that LLM / RAG need to understand + give Context(which will be retriever) + give question(which will be given at last from user) + then chain by ChatOllama(model,tempreture,num_ctx,max_tokens)	chain({context|formate_docs,question:RunnablePassthorugh()|prompt|llm|StrOutputParser()}) + then run that using the main function by try and except block.
+#import pathlib-Path , langchain_community.document_loaders-PyPDFLoader,TextLoader , langchain_text_splitters-RecursiveCharacterTextSplitter , langchain_ollama-OllamaEmbeddings,ChatOllama , langchain_chroma-Chroma , langchain_core.prompts-ChatPromptTemplate , langchain_core.output_parsers-StrOutputParser , langchain_core.runnables-RunnablePassthrough
+###now load the document.
+#docs=[]	for pathe in Path("data").rglob("*"):	lower the path if not and then use the TextLoader , then print the loaded pages from the docs.
+###chunk the document.
+#splitter=RecursiveCharacterTextSplitter(chunk_size=,chunk_overlap=)	chunks=splitter.split_document(docs)	print(f"created {len(chunks)} chunks")
+###embed and store the chunks in the chromadb
+#vectoorstore=Chroma.from_documents(chunks,OllamaEmbeddings(Model="nomic-embed-text"),persist_directory="chroma_db",)	retriever=vectorstore.as_retriever(search_kwargs={"k":5})
+###add  propmt , context , question and the document in formated
+#def formate_docs(docs):	return "\n\n".join(d.page_content for d in docs)
+###chain that with the model
+#llm=ChatOllama(model,tempreture,num_ctx,max_tokens)	chain({context|formate_docs,question:RunnablePassthorugh()|prompt|llm|StrOutputParser()}) + then run that using the main function by try and except block.
+###then create the runnable def function to handle the run and also interuption exceptions.
+#use like --> if __name__ == "__main__":	while True:	try:	q=input("\nask or quit : ").stip()	except(EOFError,KeyboardInterrupt):	print("\nbye!")  break		if not q:	continue	if q.lower() in ("quit","exit","q"):	break	print(chain.invoke(q))

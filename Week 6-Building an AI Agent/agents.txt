@@ -1,0 +1,90 @@
+Agents :
+	agents can define in serval ways.Agents ar Goal Oriented Fully Autonomus System that Operate Indepedently over the Time , using Various Tools to Accomplish Complex Tasks.
+
+Diffrence between Workflow &Agents :
+	Workflow:
+		this are systems where LLMs and tools are connected through predefined code paths.
+	Agents:
+		on the other hand , agents are systems where LLMs dynamically direct their own process and tool usage , mainatianing control over how they acomplish tasks.
+
+When we Need the Simple Solutions then use Workflows.
+When we need to Increase the Coplexity , Agents are better option when Flexibility and Model-Driven Desicion-Making are Needed at Scale.
+
+Building Block :
+	-The Augmented LLM : Give te LLM Enchanced with the Augmentation such as Rerival , Tools and Memory.
+
+Workflows :
+	-->Prompt Chaining : Decomposes a task into the sequence of steps , where each LLM call processes the Output of the Previous one.
+	-When to Use : Ideal for Situations where the Task can be Easily and Cleanly Decomposed into Fixed Subtasks.
+	-->Routing : Routing Classifies an Input and Diects it to a Specialized Follow up Task.This Allows for the Seperation of Concerns and building more Specialized Prompts.
+	-When to Use : Works Well for Complex Tasks Where there are Distict Catagories that are Better Handled Seperatly and Where Classification can be Handled Accurately , either by an LLM or Traditional Classification Model.
+	-->Parallelization : LLMs can Sometimes Works Simultaneously on a Task and Have Thier Outputs Aggregated Programmatically.2 Key Variations : 1.) Sectioning :> Breaking Task Into Independent Subtasks Run in Parallel.	2.) Voting :> Running Same Task Multiple Times to Get Diverse Outputs.
+	-When to Use : Is Effective When the Divided Subtasks can be Parallelized for Speed or When Multiple Perpectives or Attempts are Needed for Higher Confidence Results.
+	-->Orchestrator-Workers : In This Workflow , a Central LLM Dynamically Breaks Down Tasks , Delegates them to Worker LLMs and Synthesizes their Result.
+	-When to Use : Well Suited for Complex Tasks Where you cann't Predict the Subtasks Needed.Subtasks are not Predefined by the Orchestrator Based on the Specific Input.
+	-->Evaluator-Optimizer : In This Workflow , one LLM call Generates a Response While Another Provides Evaluation and Feedback in a Loop.
+	-When to Use : Perticularly Effective When we have Clear Evaluation Criteria and When Iterative Refinement provides Measurable Value.
+
+Agents : 
+	Agents are emerging in production as LLMs mature in key capabilities—understanding complex inputs, engaging in reasoning and planning, using tools reliably, and recovering from errors. Agents begin their work with either a command from, or interactive discussion with, the human user. Once the task is clear, agents plan and operate independently, potentially returning to the human for further information or judgement. During execution, it's crucial for the agents to gain “ground truth” from the environment at each step (such as tool call results or code execution) to assess its progress. Agents can then pause for human feedback at checkpoints or when encountering blockers. The task often terminates upon completion, but it’s also common to include stopping conditions (such as a maximum number of iterations) to maintain control.
+	-When to Use : Agents can be Used for Open-Ended Problems Where it's Difficult or Impossible to Predict the Required Number of Steps and Where you cann't Hardcode a Fixed Path.The Autonomus Nature of Agents means Higher Costes and Potential for Compundind Errors.
+
+Core Principals of Implementing Agents :
+	-Simplicity
+	-Tranparency
+	-Documentation and Testing
+
+Agents in Practice
+	-Customer Support
+	-Coding Agents
+
+Prompt Engineering Your Tools :
+	-Tools Enable AI to Interact with External Services and APIs by Specifying Their Exact Structure and Definition in our API.
+	-Tool Definitions and Specifications should be given just as much Prompt Engineering Attention as your Overall Prompts.
+
+Agent System Overview :
+	In a LLM-Powered Autonomus Agent System , LLM Function as the Agent's Brain , Complemented by Serval Key Components :
+	-->Key Components :
+		-Planning :
+			-- Planning has 2 Components :
+				-->Task Decomposition :> Break Task into Smaller Subparts and Then Solve. -->Chain of Thought & Tree of Thoughts.
+				-->Self-Reflection :> Self-Rflection is a Vital Aspect That Allows Autonomus Agents to Improve Iteratively by Refining Past Action Decisions and Correcting Previous Mistakes. -->ReAct & Reflextion & Chain od Hindsight
+		-Memory : 
+			-- Memory can be Defined as the Processes Used to Acquire , Store , Retain and Later Retrieve Information.
+				-->Sensory Memory :> This is Earliest Stage of Memory , it Lasts Upto a Few Seconds.
+				-->Short-Term Memory :> This Stores the Information That we are Currently Aware of and Needed to Carry out Complex Tasks. it Lasts Upto for 20-30 Seconds.
+				-->Long-Term Memory :> This can Store Information for Remarkable Long Time , Ranging from Few Days to Decades. with Essentially Unlimited Storsge Capacity.
+		-Tool Use :
+			-- Tool Use is a Remarkable and Distinguishing Characteristic of Human Beings. Equipping LLMs with External Tools can Significantly Extend the Model Capabilities.
+
+The System Comprises of 4 Stages :
+	--> Task Planning :
+		-LLm Works as the Brain and Parses the User Request into Multiple Tasks.
+		-Instruction : The AI assistant can parse user input to several tasks: [{"task": task, "id", task_id, "dep": dependency_task_ids, "args": {"text": text, "image": URL, "audio": URL, "video": URL}}]. The "dep" field denotes the id of the previous task which generates a new resource that the current task relies on. A special tag "-task_id" refers to the generated text image, audio and video in the dependency task with id as task_id. The task MUST be selected from the following options: {{ Available Task List }}. There is a logical relationship between tasks, please note their order. If the user input can't be parsed, you need to reply empty JSON. Here are several cases for your reference: {{ Demonstrations }}. The chat history is recorded as {{ Chat History }}. From this chat history, you can find the path of the user-mentioned resources for your task planning.
+	--> Model Selection :
+		-LLM Distributes the Tasks to Expert Models , Where the Request is Framed as a Multiple-Choice Question.
+		-Instruction : Given the user request and the call command, the AI assistant helps the user to select a suitable model from a list of models to process the user request. The AI assistant merely outputs the model id of the most appropriate model. The output must be in a strict JSON format: "id": "id", "reason": "your detail reason for the choice". We have a list of models for you to choose from {{ Candidate Models }}. Please select one model from the list.
+	--> Task Execution :
+		-Expert Models Executes on the Specific Tasks and Log Results.
+		-Instructions : With the input and the inference results, the AI assistant needs to describe the process and results. The previous stages can be formed as - User Input: {{ User Input }}, Task Planning: {{ Tasks }}, Model Selection: {{ Model Assignment }}, Task Execution: {{ Predictions }}. You must first answer the user's request in a straightforward manner. Then describe the task process and show your analysis and model inference results to the user in the first person. If inference results contain a file path, must tell the user the complete file path.
+	--> Response Generation :
+		-LLM Receives the Execution Result and Provides Summarized Result to User.
+
+Challenges of Building LLM-Centered Agents :
+	-Finite Context Length
+	-Challenges in Long-Term Planning and Task Decomposition
+	-Reliability of Natural Language Interface
+
+Local Tool Calling :
+	Local Tool(function) Calling gies you Complete Control Over Tool Execution by Defining and Implementing Functions in Your Application Code.
+	-How it Works : With Local Tool Calling , Execution Happens in Your Code. You Control the Environment , Security and Implementation.You Orchestrate the Entire Loop.
+	-This Pattern is Ideal for :
+		-->Custom Business Logic
+		-->Internal Systems
+		-->Security-Sensitive Operations
+		-->Complex Orchestration
+
+Three Components of Local Tool Calling :
+	-->Tool Schema(Definition) : A JSON Schema That Describes Your Tool to the Model - What it Does , What Parameters it Accepts and When to Use it. Tips for Better Tool Descriptions: ->Clear Descriptions ->Detailed Parameter Descriptions.
+	-->Tool Implementation(Function) : The Actual Function Code That Executes When the Model Calls Your Tool. Use a Function Map to Connect Tool Names to Implementations and Create a Helper Function to Parse and Execute Tool Calls.
+	-->Orchestration(The Loop) : Code That Ties it All Together by Following These Steps : 1.)Call the Model With Your Tool Schema  2.)Check if the Model Returned Tool Calls  3.)Execute 

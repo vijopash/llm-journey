@@ -112,3 +112,41 @@ A short record of what I did, what I got stuck on, and what I learned.
 - The tool loop needs a `max_steps` cap and a `try/except`, because small local models can send bad arguments or loop.
 - Re-running the indexing script adds duplicate chunks to Chroma, so delete `chroma_db/` before re-indexing or after changing the embedding model.
 - LangChain's API changes often, so check the current docs when an import fails.
+
+---
+
+## Week 6: Building an AI Agent
+
+**What I did**
+- Studied how an agent differs from a single prompt and response (multi-step reasoning, tool use, memory) and the difference between workflows and agents.
+- Built `agent.py` with Groq (`openai/gpt-oss-120b`) using a think, act, observe loop and 3 tools: `search_wikipedia`, `save_summary` and `draft_email`.
+- Added memory in `memory.json`, plus `reset` and `exit` commands and a `MAX_STEPS` limit.
+- Ran a multi-step task (look up solar energy, summarize, draft an email) and saved the steps in `run_log.txt`.
+
+**Got stuck on**
+- `401 Invalid API Key` errors from Groq. Later requests worked again.
+- `413 Request too large` once the saved memory grew long. Still to fix, for example by keeping only recent messages.
+
+**What I learned**
+- The model chooses the tool, but my code runs it and returns the result.
+- Memory is just earlier messages sent again, so it costs tokens and has a limit.
+- A step limit and error handling stop the loop from failing badly.
+
+---
+
+## Week 7: Fine-tuning vs. Prompting vs. RAG
+
+**What I did**
+- Studied when prompting or RAG is enough and when to fine-tune, and the idea behind LoRA.
+- Chose the comparison exercise (Option B): sorting patient messages into reschedule, cancel, confirm and question.
+- Tested zero-shot, few-shot and RAG with `week7.py`, then on 20 harder messages with `advanced.py`.
+- Wrote `comparison.md` on cost, accuracy and effort.
+
+**Got stuck on**
+- Zero-shot and few-shot first showed 5/20 because replies in mixed order were typed into the wrong rows.
+- A score of 0/20 because the reply file had labels without message numbers.
+
+**What I learned**
+- Fine-tuning is rarely the first step. Try prompting, then RAG.
+- LoRA freezes the model and trains small extra weights, so it needs less memory.
+- Check the data and file format before blaming the model. All three methods scored 20/20 on both tests, but the sets are small.

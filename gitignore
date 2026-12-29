@@ -1,0 +1,33 @@
+# Applies to every Week folder (patterns match in all subfolders)
+
+# Secrets (API keys)
+.env
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Generated vector databases (Weeks 3, 4, 5)
+chroma_db/
+
+# Editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Week 6: agent memory (holds chat history)
+memory.json
+
+# Week 7: prompt files rebuilt by the scripts
+rag_prompts.txt
+hard_prompt.txt
+hard_rag_prompt.txt

@@ -1,0 +1,61 @@
+id,message,label,split
+1,"can't make it tomorrow, maybe friday?",reschedule,example
+2,Pls move my 4pm to evening,reschedule,example
+3,"stuck at work, can we do next week instead",reschedule,example
+4,need another slot for Monday's visit,reschedule,example
+5,"bus is late, can I come at 12 not 11",reschedule,example
+6,"doctor I have exam that day, any other date?",reschedule,example
+7,shift my appointment to saturday morning,reschedule,example
+8,"running late by 2 hrs, is a later time possible",reschedule,example
+9,"mom is coming with me, but only free after 5. change time?",reschedule,example
+10,Can we push it by two days,reschedule,example
+11,please cancel my appointment,cancel,example
+12,"won't be coming, feeling fine now",cancel,example
+13,cancel tomorrow's booking,cancel,example
+14,"I've gone to another clinic, remove my slot",cancel,example
+15,"not able to come, don't book again",cancel,example
+16,"drop my 10am, I'll call later if needed",cancel,example
+17,cancle it plz,cancel,example
+18,no need of the visit anymore,cancel,example
+19,"family function, cancelling. will see some other time",cancel,example
+20,delete my booking for thursday,cancel,example
+21,yes I'll be there,confirm,example
+22,confirmed for 4pm,confirm,example
+23,ok see you tomorrow,confirm,example
+24,haan aa jaunga,confirm,example
+25,yes that time works,confirm,example
+26,"on my way, will reach by 11",confirm,example
+27,"done, keeping the same slot",confirm,example
+28,"sure, friday is fine",confirm,example
+29,👍 coming,confirm,example
+30,I will come with my reports,confirm,example
+31,what time is my appointment?,question,example
+32,do I need to come fasting?,question,example
+33,how much is the consultation fee,question,example
+34,is Dr. Shah available on sunday?,question,example
+35,where should I park,question,example
+36,can I bring my child along?,question,example
+37,did my booking go through??,question,example
+38,which documents should I carry,question,example
+39,what happens if I am 15 min late,question,example
+40,is online consultation possible,question,example
+41,"today not possible, tomorrow same time ok?",reschedule,test
+42,"want to prepone, pain has increased. any earlier slot?",reschedule,test
+43,"kal nahi aa paunga, parso rakh do",reschedule,test
+44,"wrong time got booked, I needed afternoon",reschedule,test
+45,travelling on 3rd. give me some date after 6th,reschedule,test
+46,"I booked twice by mistake, cancel the second one",cancel,test
+47,aaj ka appointment cancel kar do,cancel,test
+48,not coming today sorry,cancel,test
+49,please take my name off the list,cancel,test
+50,we have decided not to go ahead with the checkup,cancel,test
+51,confirm my booking please,confirm,test
+52,yep still on,confirm,test
+53,"no change, I am coming",confirm,test
+54,"ok noted, 10:30 it is",confirm,test
+55,reached the clinic gate,confirm,test
+56,kitna time lagega?,question,test
+57,do you accept UPI,question,test
+58,can reports be sent on whatsapp,question,test
+59,is it the same doctor as last time?,question,test
+60,what is the cancellation charge?,question,test

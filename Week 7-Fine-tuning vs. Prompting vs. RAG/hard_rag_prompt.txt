@@ -1,0 +1,103 @@
+Label each patient message as reschedule, cancel, confirm or question.
+Reply as: number, label. No explanation.
+
+Example: "yes I'll be there" -> confirm
+Example: "doctor I have exam that day, any other date?" -> reschedule
+Example: "drop my 10am, I'll call later if needed" -> cancel
+78. skip it, I already got treated elsewhere
+
+Example: "what time is my appointment?" -> question
+Example: "please cancel my appointment" -> cancel
+Example: "shift my appointment to saturday morning" -> reschedule
+76. why was my appointment cancelled??
+
+Example: "doctor I have exam that day, any other date?" -> reschedule
+Example: "not able to come, don't book again" -> cancel
+Example: "Can we push it by two days" -> reschedule
+72. abhi rehne do. I don't want any new date
+
+Example: "running late by 2 hrs, is a later time possible" -> reschedule
+Example: "bus is late, can I come at 12 not 11" -> reschedule
+Example: "not able to come, don't book again" -> cancel
+79. running a bit late but still coming
+
+Example: "family function, cancelling. will see some other time" -> cancel
+Example: "bus is late, can I come at 12 not 11" -> reschedule
+Example: "did my booking go through??" -> question
+68. ignore my last msg about cancelling. I'm coming
+
+Example: "running late by 2 hrs, is a later time possible" -> reschedule
+Example: "family function, cancelling. will see some other time" -> cancel
+Example: "what time is my appointment?" -> question
+67. flight delayed. same day is impossible so give me another one
+
+Example: "need another slot for Monday's visit" -> reschedule
+Example: "is Dr. Shah available on sunday?" -> question
+Example: "doctor I have exam that day, any other date?" -> reschedule
+80. do you have any slot on sunday? just asking
+
+Example: "won't be coming, feeling fine now" -> cancel
+Example: "can I bring my child along?" -> question
+Example: "done, keeping the same slot" -> confirm
+64. can't do morning. evening chalega
+
+Example: "sure, friday is fine" -> confirm
+Example: "Pls move my 4pm to evening" -> reschedule
+Example: "what time is my appointment?" -> question
+75. was about to reschedule but no. 4pm is fine
+
+Example: "Can we push it by two days" -> reschedule
+Example: "can't make it tomorrow, maybe friday?" -> reschedule
+Example: "Pls move my 4pm to evening" -> reschedule
+61. don't cancel, just move it to monday
+
+Example: "shift my appointment to saturday morning" -> reschedule
+Example: "I've gone to another clinic, remove my slot" -> cancel
+Example: "won't be coming, feeling fine now" -> cancel
+70. is it possible to reschedule online or must I call?
+
+Example: "cancel tomorrow's booking" -> cancel
+Example: "stuck at work, can we do next week instead" -> reschedule
+Example: "family function, cancelling. will see some other time" -> cancel
+66. if I cancel now do I get a refund?
+
+Example: "delete my booking for thursday" -> cancel
+Example: "cancel tomorrow's booking" -> cancel
+Example: "can't make it tomorrow, maybe friday?" -> reschedule
+77. cancel today's one and book me for friday
+
+Example: "I've gone to another clinic, remove my slot" -> cancel
+Example: "no need of the visit anymore" -> cancel
+Example: "not able to come, don't book again" -> cancel
+69. no need to change the time, just remove the booking
+
+Example: "not able to come, don't book again" -> cancel
+Example: "what time is my appointment?" -> question
+Example: "do I need to come fasting?" -> question
+74. wont be able to make it and please dont rebook
+
+Example: "not able to come, don't book again" -> cancel
+Example: "mom is coming with me, but only free after 5. change time?" -> reschedule
+Example: "bus is late, can I come at 12 not 11" -> reschedule
+63. I said I'd come but now I can't at all. drop it
+
+Example: "which documents should I carry" -> question
+Example: "not able to come, don't book again" -> cancel
+Example: "shift my appointment to saturday morning" -> reschedule
+62. thanks for confirming but what documents do I bring?
+
+Example: "do I need to come fasting?" -> question
+Example: "bus is late, can I come at 12 not 11" -> reschedule
+Example: "I will come with my reports" -> confirm
+73. can't come at 4, will 6 work?
+
+Example: "family function, cancelling. will see some other time" -> cancel
+Example: "yes I'll be there" -> confirm
+Example: "I will come with my reports" -> confirm
+65. not cancelling! I will be there
+
+Example: "haan aa jaunga" -> confirm
+Example: "can I bring my child along?" -> question
+Example: "Can we push it by two days" -> reschedule
+71. haan pakka. no changes
+

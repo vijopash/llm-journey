@@ -1,0 +1,140 @@
+--- 41 ---
+Labels: reschedule, cancel, confirm, question.
+"can't make it tomorrow, maybe friday?" -> reschedule
+"not able to come, don't book again" -> cancel
+"cancel tomorrow's booking" -> cancel
+Label this message, one word only: "today not possible, tomorrow same time ok?"
+
+--- 42 ---
+Labels: reschedule, cancel, confirm, question.
+"doctor I have exam that day, any other date?" -> reschedule
+"done, keeping the same slot" -> confirm
+"running late by 2 hrs, is a later time possible" -> reschedule
+Label this message, one word only: "want to prepone, pain has increased. any earlier slot?"
+
+--- 43 ---
+Labels: reschedule, cancel, confirm, question.
+"haan aa jaunga" -> confirm
+"doctor I have exam that day, any other date?" -> reschedule
+"is Dr. Shah available on sunday?" -> question
+Label this message, one word only: "kal nahi aa paunga, parso rakh do"
+
+--- 44 ---
+Labels: reschedule, cancel, confirm, question.
+"mom is coming with me, but only free after 5. change time?" -> reschedule
+"do I need to come fasting?" -> question
+"what time is my appointment?" -> question
+Label this message, one word only: "wrong time got booked, I needed afternoon"
+
+--- 45 ---
+Labels: reschedule, cancel, confirm, question.
+"family function, cancelling. will see some other time" -> cancel
+"mom is coming with me, but only free after 5. change time?" -> reschedule
+"done, keeping the same slot" -> confirm
+Label this message, one word only: "travelling on 3rd. give me some date after 6th"
+
+--- 46 ---
+Labels: reschedule, cancel, confirm, question.
+"how much is the consultation fee" -> question
+"running late by 2 hrs, is a later time possible" -> reschedule
+"drop my 10am, I'll call later if needed" -> cancel
+Label this message, one word only: "I booked twice by mistake, cancel the second one"
+
+--- 47 ---
+Labels: reschedule, cancel, confirm, question.
+"please cancel my appointment" -> cancel
+"what time is my appointment?" -> question
+"shift my appointment to saturday morning" -> reschedule
+Label this message, one word only: "aaj ka appointment cancel kar do"
+
+--- 48 ---
+Labels: reschedule, cancel, confirm, question.
+"👍 coming" -> confirm
+"shift my appointment to saturday morning" -> reschedule
+"ok see you tomorrow" -> confirm
+Label this message, one word only: "not coming today sorry"
+
+--- 49 ---
+Labels: reschedule, cancel, confirm, question.
+"please cancel my appointment" -> cancel
+"delete my booking for thursday" -> cancel
+"Pls move my 4pm to evening" -> reschedule
+Label this message, one word only: "please take my name off the list"
+
+--- 50 ---
+Labels: reschedule, cancel, confirm, question.
+"done, keeping the same slot" -> confirm
+"mom is coming with me, but only free after 5. change time?" -> reschedule
+"I've gone to another clinic, remove my slot" -> cancel
+Label this message, one word only: "we have decided not to go ahead with the checkup"
+
+--- 51 ---
+Labels: reschedule, cancel, confirm, question.
+"did my booking go through??" -> question
+"delete my booking for thursday" -> cancel
+"cancel tomorrow's booking" -> cancel
+Label this message, one word only: "confirm my booking please"
+
+--- 52 ---
+Labels: reschedule, cancel, confirm, question.
+"yes I'll be there" -> confirm
+"yes that time works" -> confirm
+"is Dr. Shah available on sunday?" -> question
+Label this message, one word only: "yep still on"
+
+--- 53 ---
+Labels: reschedule, cancel, confirm, question.
+"👍 coming" -> confirm
+"do I need to come fasting?" -> question
+"how much is the consultation fee" -> question
+Label this message, one word only: "no change, I am coming"
+
+--- 54 ---
+Labels: reschedule, cancel, confirm, question.
+"no need of the visit anymore" -> cancel
+"cancle it plz" -> cancel
+"sure, friday is fine" -> confirm
+Label this message, one word only: "ok noted, 10:30 it is"
+
+--- 55 ---
+Labels: reschedule, cancel, confirm, question.
+"how much is the consultation fee" -> question
+"no need of the visit anymore" -> cancel
+"I've gone to another clinic, remove my slot" -> cancel
+Label this message, one word only: "reached the clinic gate"
+
+--- 56 ---
+Labels: reschedule, cancel, confirm, question.
+"do I need to come fasting?" -> question
+"what time is my appointment?" -> question
+"yes that time works" -> confirm
+Label this message, one word only: "kitna time lagega?"
+
+--- 57 ---
+Labels: reschedule, cancel, confirm, question.
+"ok see you tomorrow" -> confirm
+"do I need to come fasting?" -> question
+"drop my 10am, I'll call later if needed" -> cancel
+Label this message, one word only: "do you accept UPI"
+
+--- 58 ---
+Labels: reschedule, cancel, confirm, question.
+"Can we push it by two days" -> reschedule
+"shift my appointment to saturday morning" -> reschedule
+"cancle it plz" -> cancel
+Label this message, one word only: "can reports be sent on whatsapp"
+
+--- 59 ---
+Labels: reschedule, cancel, confirm, question.
+"not able to come, don't book again" -> cancel
+"mom is coming with me, but only free after 5. change time?" -> reschedule
+"do I need to come fasting?" -> question
+Label this message, one word only: "is it the same doctor as last time?"
+
+--- 60 ---
+Labels: reschedule, cancel, confirm, question.
+"how much is the consultation fee" -> question
+"is online consultation possible" -> question
+"bus is late, can I come at 12 not 11" -> reschedule
+Label this message, one word only: "what is the cancellation charge?"
+

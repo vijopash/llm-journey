@@ -1,0 +1,23 @@
+Label each patient message as reschedule, cancel, confirm or question.
+Reply as: number, label. No explanation.
+
+78. skip it, I already got treated elsewhere
+76. why was my appointment cancelled??
+72. abhi rehne do. I don't want any new date
+79. running a bit late but still coming
+68. ignore my last msg about cancelling. I'm coming
+67. flight delayed. same day is impossible so give me another one
+80. do you have any slot on sunday? just asking
+64. can't do morning. evening chalega
+75. was about to reschedule but no. 4pm is fine
+61. don't cancel, just move it to monday
+70. is it possible to reschedule online or must I call?
+66. if I cancel now do I get a refund?
+77. cancel today's one and book me for friday
+69. no need to change the time, just remove the booking
+74. wont be able to make it and please dont rebook
+63. I said I'd come but now I can't at all. drop it
+62. thanks for confirming but what documents do I bring?
+73. can't come at 4, will 6 work?
+65. not cancelling! I will be there
+71. haan pakka. no changes

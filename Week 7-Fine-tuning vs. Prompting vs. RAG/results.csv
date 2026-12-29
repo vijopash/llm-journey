@@ -1,0 +1,21 @@
+id,message,true_label,zero_shot,few_shot,rag
+41,"today not possible, tomorrow same time ok?",reschedule,reschedule,reschedule,reschedule
+42,"want to prepone, pain has increased. any earlier slot?",reschedule,reschedule,reschedule,reschedule
+43,"kal nahi aa paunga, parso rakh do",reschedule,reschedule,reschedule,reschedule
+44,"wrong time got booked, I needed afternoon",reschedule,reschedule,reschedule,reschedule
+45,travelling on 3rd. give me some date after 6th,reschedule,reschedule,reschedule,reschedule
+46,"I booked twice by mistake, cancel the second one",cancel,cancel,cancel,cancel
+47,aaj ka appointment cancel kar do,cancel,cancel,cancel,cancel
+48,not coming today sorry,cancel,cancel,cancel,cancel
+49,please take my name off the list,cancel,cancel,cancel,cancel
+50,we have decided not to go ahead with the checkup,cancel,cancel,cancel,cancel
+51,confirm my booking please,confirm,confirm,confirm,confirm
+52,yep still on,confirm,confirm,confirm,confirm
+53,"no change, I am coming",confirm,confirm,confirm,confirm
+54,"ok noted, 10:30 it is",confirm,confirm,confirm,confirm
+55,reached the clinic gate,confirm,confirm,confirm,confirm
+56,kitna time lagega?,question,question,question,question
+57,do you accept UPI,question,question,question,question
+58,can reports be sent on whatsapp,question,question,question,question
+59,is it the same doctor as last time?,question,question,question,question
+60,what is the cancellation charge?,question,question,question,question

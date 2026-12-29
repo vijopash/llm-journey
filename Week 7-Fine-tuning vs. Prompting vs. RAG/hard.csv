@@ -1,0 +1,21 @@
+id,message,label,zero_shot,few_shot,rag
+61,"don't cancel, just move it to monday",reschedule,reschedule,cancel,cancel
+62,thanks for confirming but what documents do I bring?,question,question,question,question
+63,I said I'd come but now I can't at all. drop it,cancel,cancel,confirm,cancel
+64,can't do morning. evening chalega,reschedule,reschedule,reschedule,confirm
+65,not cancelling! I will be there,confirm,confirm,cancel,confirm
+66,if I cancel now do I get a refund?,question,question,question,reschedule
+67,flight delayed. same day is impossible so give me another one,reschedule,reschedule,confirm,question
+68,ignore my last msg about cancelling. I'm coming,confirm,confirm,reschedule,reschedule
+69,"no need to change the time, just remove the booking",cancel,cancel,question,confirm
+70,is it possible to reschedule online or must I call?,question,question,reschedule,reschedule
+71,haan pakka. no changes,confirm,confirm,cancel,question
+72,abhi rehne do. I don't want any new date,cancel,cancel,confirm,question
+73,"can't come at 4, will 6 work?",reschedule,reschedule,question,reschedule
+74,wont be able to make it and please dont rebook,cancel,cancel,reschedule,cancel
+75,was about to reschedule but no. 4pm is fine,confirm,confirm,cancel,cancel
+76,why was my appointment cancelled??,question,question,confirm,cancel
+77,cancel today's one and book me for friday,reschedule,reschedule,question,question
+78,"skip it, I already got treated elsewhere",cancel,cancel,reschedule,reschedule
+79,running a bit late but still coming,confirm,confirm,confirm,confirm
+80,do you have any slot on sunday? just asking,question,question,cancel,confirm

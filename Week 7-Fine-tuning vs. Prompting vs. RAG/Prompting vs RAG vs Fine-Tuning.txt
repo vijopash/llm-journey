@@ -1,0 +1,183 @@
+============================================Prompting========================================
+
+Prompting :
+	We Write Instructions and the Model Follows Them Using What It Already Learned. Nothig Inside the Model Changes.
+
+Prompting Techniqes :
+	--> Zero Shot Prompting
+	--> One Shot Prompting
+	--> Few Shot Prompting
+	--> Chain of Thought Prompting
+	--> Context Based Prompting
+	--> JSON Output Based Prompting
+
+General Principles :
+	The Techniques in This Section and the Sections That Follow Apply to Current Cluade Models ,  Execept Where a Technoque Names a Model.
+	Some General Principles Like :
+		--> Be Clear and Direct :
+			- Less Effective :> Create an analytics dashboard
+			- More Effective :> Create an analytics dashboard. Include as many relevant features and interactions as possible. Go beyond the basics to create a fully-featured implementation.
+		--> Add Context to Improve Performance :
+			- Less Effective :> NEVER use ellipses
+			- More Effective :> Your response will be read aloud by a text-to-speech engine, so never use ellipses since the text-to-speech engine will not know how to pronounce them.
+		--> Use Examples EEffectively :
+			- make them : 
+				Relevent
+				Diverse 	
+				Structured
+		--> Structure Prompts with XML Tags
+		--> Give Claude a Role in System Prompts
+		--> Long Context Prompting
+			- Put Long-Form Data at the Top
+			- Structure Document Content and Metadata with XML Tags
+			- Ground Responses in Quotes
+		--> Model Self Knowledge :
+			- Sample Prompt for Model Identity :>The assistant is Claude, created by Anthropic. The current model is Claude Opus 5.6.
+			- For LLM_Powered Apps That Need to Specify a Model String :> When an LLM is needed, please default to Claude Opus 5.6 unless the user requests otherwise. The exact model string for Claude Opus 5.6 is claude-opus-5-6.
+
+For Model Output and Formatting :
+	We can Communicate with Model can Decide How Will be The Output and How Will be the Other Formatting as per We Wanted.
+	We Can Do With :
+		--> Communication Style and Verbosity : New Models Are :
+			- More Direct and Grounded
+			- More Conversational 
+			- Less Verbose
+			-- Sample Prompt :>After completing a task that involves tool use, provide a quick summary of the work you've done.
+		--> Control the Formate od Responses :
+			- Tell Claude What to do Instead of What Not to do
+			- Use XML Format Indicatores
+			- Match Your Prompt Style to the Output You Want
+			- Use Deatiled Prompts For Specific Formatting Preferences
+		--> Document Creation :
+			- Sample Prompt :>Create a professional presentation on [topic]. Include thoughtful design elements , visual hierarchy and engaging animations where appropriate.
+		--> Migrating Away From Prefilled Responses :
+			- Controlling Output Formatting
+			- Eliminating Preambles
+			- Avoiding Bad Refusals
+			- Continuations
+			- Context Hydration and Role Consistency
+
+Tool Usage for the Model Works :
+	Tool Usage Helps to Do our Work Easily.
+		--> Tool Usage :
+			- Less Effective :> Can you suggest some changes to improve this function?
+			- More Effective :> Change this function to improve its performance.
+			- Sample Prompt for Proactive Action :> <default_to_action> By default, implement changes rather than only suggesting them. If the user's intent is unclear, infer the most useful likely action and proceed, using tools to discover any missing details instead of guessing. Try to infer the user's intent about whether a tool call (e.g., file edit or read) is intended or not, and act accordingly.</default_to_action>
+			- Sample Prompt for Conservative Action :> <do_not_act_before_instructions> Do not jump into implementation or change files unless clearly instructed to make changes. When the user's intent is ambiguous, default to providing information, doing research, and providing recommendations rather than taking action. Only proceed with edits, modifications, or implementations when the user explicitly requests them.</do_not_act_before_instructions>
+		--> Optimize Parallel Tool Calling : Models Runs :>
+			- Run Multiple Speculative Searches During Research
+			- Read Serveral Files at Once to Build Context Faster
+			- Run Bash Commands in Parallel
+			-- Sample Prompt for Maximum Parallel Effeciency :> <use_parallel_tool_calls> If you intend to call multiple tools and there are no dependencies between the tool calls, make all of the independent tool calls in parallel. Prioritize calling tools simultaneously whenever the actions can be done in parallel rather than sequentially. For example, when reading 3 files, run 3 tool calls in parallel to read all 3 files into context at the same time. Maximize use of parallel tool calls where possible to increase speed and efficiency. However, if some tool calls depend on previous calls to inform dependent values like the parameters, do NOT call these tools in parallel and instead call them sequentially. Never use placeholders or guess missing parameters in tool calls. </use_parallel_tool_calls>
+			-- Sample Prompt to Reduce Parallel Execution
+
+Model Have the Thinking and Reasoning :
+	We can Decide and Give Model the Reasoning and Thinking Capabilities :
+		--> Overthinking and Excessive Thoroughness : to Reduce :>
+			- Replace Blanket Defualts With More Targeted Instructions
+			- Remove Over-Prompting
+			- Use Effort as a Fallback
+			-- Sample Prompt :> When you're deciding how to approach a problem, choose an approach and commit to it. Avoid revisiting decisions unless you encounter new information that directly contradicts your reasoning. If you're weighing two approaches, pick one and see it through. You can always course-correct later if the chosen approach fails.
+		--> Leverage Thinking and Interleaved Thinking Capabilities :
+			- Guide Claude's Thinking
+			- Prompt For Better Reasoning
+			- Move From Extended Thinking to Adaptive Thinking
+
+===============================================RAG=================================================================
+
+RAG(Retrival Augmented Generation):
+	2 Key Components :
+		--> Retrival Model
+		--> Language Model
+RAG(Retrieval Augmented Genaratin)
+
+LLM Chalanges :
+	- no source 
+	- out of date
+
+we gives data to retrive and answer the question.
+
+update the data with new informations.
+
+using RAG Answer will be :
+	- More Accurate
+	- Up to Date
+	- More Context Aware
+Helps :
+	- Reduce Hallucination
+	- Keep Knowledge Up to Date
+	- Cost Effective
+	- Maintain Data Privacy
+
+RAG Pipeline :
+	--> Ingestion Pipeline:
+		- Give Data
+		- Split into Chunks
+		- Do Embeddings(Embedding Models or Embedding APIs) can be called Vector Database
+		- Store In Vector Database(we Can Semantic Search)
+	--> Retrival Pipeline:
+		- user Query
+		- Do Embeddings(Embedding Models or Embedding APIs) can be called Vector Database
+		- Retrival (Search in database useing semantic search)
+		- Gives Context (result of semantic search)
+		- Augmentation(Gets Results and Give the LLM and LLMs give the Answer)
+
+Chunking Stategies :
+	--> Fixed Size Chunking :
+		- Fixed size chunks wiith otional overlap. can break context
+	--> Hierarchical Chunking :
+		- Parant and chile chunks. create chunks for each and every sentences. for production level
+	--> Semantic Chunking :
+		- hunks based on semantic similarity. based on meaning. higher quality chunks
+
+RAG Architectures :
+	--> Naive/Standard RAG :- query>embeddings>retrival>context>prompt>output  for FAQ / CHATBOT
+	--> Hybrid RAG :- query>hybrid rag>graph-based retrival &vector based retrival.  vector+keyword.  enterprice search / e-comm
+	--> RAG with Memory :- memory layer & standard rag. support assistent / chatbots
+	--> Graph RAG :- preserve the reletionships.  entites > nodes & relation>edge.  legal / r&d department / Knowledge-heavy system.
+	--> Agentic RAG :- multi query & multi tool > agents multiple retrival > response.
+	--> Multimodel RAG :- Works with Text and Other Formate like,video,audio,image,other. medical / visual Q&A /seviliance.
+	--> Selfe RAG :- reflective. query>retrive>documet retrival / direct generation>contextual generation>final response.  regulation releted.
+
+Chunking :
+	Means splitting the data into small parts so that it can be embedd and the LLMs can process it easily.because LLMs have context window so that LLMs can easily inderstand and use less context window , chunking is used.
+
+Agentic Application need meaningfull chunks of information in order to proceed.
+
+If the Agent get less meaning full chunks of information , agent can give improper answer and also waste tokes
+by generating the hallucination content.
+
+Rooms for Improvements :
+	- Multiple Topics
+	- Re-ranking Model to Re-rank the Retrieved Chunks
+	- Add Database and Memory
+
+====================================================Fine-Tuning=========================================
+
+Fine-Tuning :
+	Fine-Tuning Means We Continue an Exixting Model on Your Own Input and Output Pairs , so It's Weights Change.
+
+Steps for Fine-Tune a Model :
+	--> Collect the Data
+	--> Split into Training and Test Sets
+	--> Train the Model
+	--> Compare the New Model with the Old Model
+	--> Then Deploy It.
+
+LoRA(Low Rank Adaptation) :
+	LoRA(Low Rank Adaption) is a Parameter-Efficient Fine-Tuning Technique That Freezes the Pre-Trained Model Weights and Injects Trainable Rank Decomposition Matrices into the Model's Layers.Instead of training all model parameters during fine-tuning, LoRA decomposes the weight updates into smaller matrices through low-rank decomposition, significantly reducing the number of trainable parameters while maintaining model performance.
+
+Key Advantages :
+	--> Memory Efficiency
+	--> Training Features
+	--> Adapter Managment
+
+PEFT :
+	PEFT is a Library That Provides a Unified Interface for Loading and Managing PEFT Methods , Including LoRA.
+
+====================================================================================================================
+
+Which to Choose :
+	--> First try Prompting
+	--> If the Model Lacks Information , add RAG
+	--> If It Still Behaves Wrongly After Good Prompts andHave Enough Data , Just Fine-Tune the Model.
